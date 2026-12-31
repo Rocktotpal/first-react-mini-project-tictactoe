@@ -15,6 +15,7 @@ function Square({ value, onSquareClick }) {
 function Board() {
   const [xIsNext, setXIsNext] = useState(true);
   const [squares, setSquares] = useState(Array(9).fill(null));
+  console.log(squares);
 
   function handleClick(i) {
     if (squares[i] || calculateWinner(squares)) {
@@ -76,6 +77,11 @@ function calculateWinner(squares) {
 }
 
 export default function Game() {
+  const [xIsNext, setXIsNext] = useState(true);
+  const [history, setHistory] = useState([Array(9).fill(null)]);
+  const currentSquares = history[history.length - 1];
+
+  console.log(history);
   return (
     <div className="game">
       <div className="game-board">
