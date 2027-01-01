@@ -67,7 +67,7 @@ export default function Game() {
     setXIsNext(!xIsNext);
   }
 
-  console.log(history);
+  // console.log(history);
 
   function jumpTo(nextMove) {
     // TODO
@@ -82,7 +82,7 @@ export default function Game() {
     }
 
     return (
-      <li>
+      <li key={move}>
         <button onClick={() => jumpTo(move)}>{description}</button>
       </li>
     );
